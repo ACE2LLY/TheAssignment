@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>Your Info</title>
+		<style>
+			body {
+				font-family: sans-serif;
+				margin: 40px;
+				color: goldenrod;
+			}
+			legend {
+				color: goldenrod;
+			}
+			label {
+				display: block;
+				margin: 10px;
+			}
+		#output {
+			margin-top: 20px;
+			font-weight: bold;
+		}
+		</style>
+	</head>
+	<body>
+		<h1>Enter your Information</h1>
+		<form id="Userform">
+		<fieldset><legend>Your Form</legend>
+			<label>Name: <input type="text" id="name" size="30" required></label>
+			<label>Age: <input type="number" id="age" required></label>
+			<p>Skills: </p>
+			<label>Javascript<input type="checkbox" id="js"></label>
+			<label>Python<input type="checkbox" id="py"></label>
+			<button type="submit">Submit</button>		
+		</fieldset>
+		</form>	
+		<p id="output"></p>
+		<script>
+			document.getElementById("Userform").addEventListener("submit",function (event) {
+		event.preventDefault();
+		const name = document.getElementById("name").value;
+		const age = document.getElementById("age").value;
+		let language =[];
+		if (document.getElementById("js").checked){
+			language.push("Javascript");
+		}
+		if (document.getElementById("py").checked) {
+			language.push("Python");
+		}
+		const languageText = language.length > 0 
+			? language.join(" and ")
+			: "no programming languages";
+		document.getElementById("output").textContent = `Hi my name is ${name} and I am ${age} years old and I know ${languageText}.`;
+	}); 
+		</script>	
+	</body>
+</html>
